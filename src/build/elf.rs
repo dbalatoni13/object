@@ -313,7 +313,14 @@ impl<'data> Builder<'data> {
                     | (elf::EM_X86_64, elf::SHT_X86_64_UNWIND) => {
                         SectionData::Data(section.data(endian, data)?.into())
                     }
-                    _ => return Err(Error(format!("Unsupported section type {:x}", other))),
+                    _ => {
+                        if other >= elf::SHT_LOUSER && other <= elf::SHT_HIUSER {
+                            SectionData::Data(section.data(endian, data)?.into())
+                        }
+                        else {
+                            return Err(Error(format!("Unsupported section type {:x}", other)))
+                        }
+                    },
                 },
             };
             let sh_flags = section.sh_flags(endian).into();
