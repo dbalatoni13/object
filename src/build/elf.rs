@@ -314,7 +314,8 @@ impl<'data> Builder<'data> {
                         SectionData::Data(section.data(endian, data)?.into())
                     }
                     _ => {
-                        if other >= elf::SHT_LOUSER && other <= elf::SHT_HIUSER {
+                        // .mwcats
+                        if other == elf::SHT_LOUSER + 0x4A2A82C2 {
                             SectionData::Data(section.data(endian, data)?.into())
                         }
                         else {
